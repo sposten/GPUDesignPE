@@ -1,0 +1,58 @@
+GPU: Apple M5 Max, Version 27.3 (Build 26C62)
+
+== peak multiply-add rate
+FP32  median 5.26 ms  13.07 TFLOPS  (range 13.06-13.08)
+FP16  median 2.72 ms  25.26 TFLOPS  (range 25.24-25.27)
+
+== divergence: threads alternate paths in runs of ...
+SIMD-group width reported by Metal: 32
+run 1	median 22.68 ms	1.98x	(range 22.65-22.70)
+run 2	median 22.68 ms	1.98x	(range 22.65-22.71)
+run 4	median 22.68 ms	1.98x	(range 22.66-22.72)
+run 8	median 22.68 ms	1.98x	(range 22.66-22.71)
+run 16	median 22.68 ms	1.98x	(range 22.67-22.70)
+run 32	median 11.38 ms	0.99x	(range 11.36-11.39)
+run 64	median 11.40 ms	0.99x	(range 11.39-11.42)
+run 256	median 11.37 ms	0.99x	(range 11.36-11.38)
+run all same	median 11.47 ms	1.00x	(range 11.46-11.49)
+
+== uneven loops: same trip counts, different order
+shuffled  median 2.82 ms  predicted lane use 24.7%
+sorted    median 0.75 ms  predicted lane use 100.0%
+speedup from sorting: 3.74x measured, 4.05x predicted
+
+== stride: 16.8 million 4-byte reads, neighbors `stride` words apart
+stride 1	median 0.12 ms	1.00x	useful 567 GB/s	(range 0.12-0.12 ms)
+stride 2	median 0.22 ms	1.89x	useful 301 GB/s	(range 0.22-0.23 ms)
+stride 4	median 0.47 ms	3.93x	useful 144 GB/s	(range 0.46-0.48 ms)
+stride 8	median 0.93 ms	7.83x	useful 72 GB/s	(range 0.92-0.93 ms)
+stride 16	median 1.84 ms	15.55x	useful 36 GB/s	(range 1.83-1.85 ms)
+stride 32	median 1.92 ms	16.23x	useful 35 GB/s	(range 1.91-1.94 ms)
+
+== latency: one thread, one dependent load at a time
+8 KB	median 30 ns per load	(range 30-30)
+32 KB	median 32 ns per load	(range 32-32)
+128 KB	median 38 ns per load	(range 38-38)
+512 KB	median 118 ns per load	(range 118-120)
+2048 KB	median 161 ns per load	(range 160-163)
+8192 KB	median 388 ns per load	(range 384-393)
+32768 KB	median 413 ns per load	(range 399-418)
+131072 KB	median 515 ns per load	(range 501-523)
+524288 KB	median 883 ns per load	(range 867-911)
+
+== roofline: 512 MB read once, `mads` multiply-adds per 16 bytes
+flops/byte 0.5	median 0.90 ms	0.298 TFLOPS	596 GB/s
+flops/byte 1.0	median 0.90 ms	0.599 TFLOPS	599 GB/s
+flops/byte 2.0	median 0.90 ms	1.198 TFLOPS	599 GB/s
+flops/byte 4.0	median 0.90 ms	2.395 TFLOPS	599 GB/s
+flops/byte 8.0	median 0.90 ms	4.777 TFLOPS	597 GB/s
+flops/byte 16.0	median 0.95 ms	9.042 TFLOPS	565 GB/s
+flops/byte 32.0	median 1.55 ms	11.095 TFLOPS	347 GB/s
+flops/byte 64.0	median 3.03 ms	11.347 TFLOPS	177 GB/s
+flops/byte 128.0	median 5.96 ms	11.539 TFLOPS	90 GB/s
+flops/byte 256.0	median 11.74 ms	11.712 TFLOPS	46 GB/s
+flops/byte 512.0	median 23.19 ms	11.854 TFLOPS	23 GB/s
+
+== 4096 x 4096 matrix multiply through Apple's MPSGraph
+FP32  median 9.13 ms  15.05 TFLOPS  (best 15.06)
+FP16  median 2.13 ms  64.43 TFLOPS  (best 64.76)

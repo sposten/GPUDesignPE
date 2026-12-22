@@ -1,0 +1,77 @@
+
+== vecadd, 1024 threads, by resident warps (round-robin)
+warps=  1  cycles= 26624  issued=   640  issue%=  2.4  lanes%=100.0  hit%=  0.0  dram_lines=384
+warps=  2  cycles= 13506  issued=   640  issue%=  4.7  lanes%=100.0  hit%=  0.0  dram_lines=384
+warps=  4  cycles=  6780  issued=   640  issue%=  9.4  lanes%=100.0  hit%=  0.0  dram_lines=384
+warps=  8  cycles=  3446  issued=   640  issue%= 18.6  lanes%=100.0  hit%=  0.0  dram_lines=384
+warps= 16  cycles=  1852  issued=   640  issue%= 34.6  lanes%=100.0  hit%=  0.0  dram_lines=384
+warps= 32  cycles=  1200  issued=   640  issue%= 53.3  lanes%=100.0  hit%=  0.0  dram_lines=384
+warps= 64  cycles=   978  issued=   640  issue%= 65.4  lanes%=100.0  hit%=  0.0  dram_lines=384
+
+== matmul 32x32: how B is stored, and which scheduler
+B by rows    rr   cycles= 50064  issued= 38144  issue%= 76.2  lanes%= 99.7  hit%= 96.9  dram_lines=384
+B by rows    gto  cycles= 48148  issued= 38144  issue%= 79.2  lanes%= 99.7  hit%= 96.9  dram_lines=384
+B by columns rr   cycles= 46605  issued= 38144  issue%= 81.8  lanes%= 99.7  hit%= 99.3  dram_lines=384
+B by columns gto  cycles= 46297  issued= 38144  issue%= 82.4  lanes%= 99.7  hit%= 99.3  dram_lines=384
+
+== registers cost occupancy: 256 registers per lane to share, vecadd
+regs/thread=  4  warps= 64  cycles=   978
+regs/thread=  8  warps= 32  cycles=  1200
+regs/thread= 16  warps= 16  cycles=  1852
+regs/thread= 32  warps=  8  cycles=  3446
+regs/thread= 64  warps=  4  cycles=  6780
+
+== branchy, 1024 threads: length of each run of same-way threads
+run=   1  cycles=  3342  issued=  3328  issue%= 99.6  lanes%= 65.4  hit%=  0.0  dram_lines=128
+run=   2  cycles=  3342  issued=  3328  issue%= 99.6  lanes%= 65.4  hit%=  0.0  dram_lines=128
+run=   4  cycles=  3342  issued=  3328  issue%= 99.6  lanes%= 65.4  hit%=  0.0  dram_lines=128
+run=   8  cycles=  2318  issued=  2304  issue%= 99.4  lanes%= 94.4  hit%=  0.0  dram_lines=128
+run=  16  cycles=  2318  issued=  2304  issue%= 99.4  lanes%= 94.4  hit%=  0.0  dram_lines=128
+run=1024  cycles=  2318  issued=  2304  issue%= 99.4  lanes%= 94.4  hit%=  0.0  dram_lines=128
+
+== variable loops, 1024 threads: same work, two orders
+shuffled  cycles= 18464  issued= 18238  issue%= 98.8  lanes%= 41.2  hit%=  0.0  dram_lines=256
+sorted    cycles=  8811  issued=  8038  issue%= 91.2  lanes%= 93.6  hit%=  0.0  dram_lines=256
+
+== stride, 1024 threads, one load each, 16 warps
+stride= 1  cycles=   384  issued=   384  issue%=100.0  lanes%=100.0  hit%=  0.0  dram_lines=128
+stride= 2  cycles=   528  issued=   384  issue%= 72.7  lanes%=100.0  hit%=  0.0  dram_lines=256
+stride= 4  cycles=  1040  issued=   384  issue%= 36.9  lanes%=100.0  hit%=  0.0  dram_lines=512
+stride= 8  cycles=  2064  issued=   384  issue%= 18.6  lanes%=100.0  hit%=  0.0  dram_lines=1024
+stride=16  cycles=  2064  issued=   384  issue%= 18.6  lanes%=100.0  hit%=  0.0  dram_lines=1024
+
+== scheduler vs cache: 16 warps, 32 private lines each, 4 passes, 8 KB cache
+rr  slots=16  cycles= 27876  issued= 14912  issue%= 53.5  lanes%= 99.5  hit%=  0.0  dram_lines=2048
+gto slots=16  cycles= 27504  issued= 14912  issue%= 54.2  lanes%= 99.5  hit%=  0.0  dram_lines=2048
+rr  slots= 8  cycles= 25047  issued= 14912  issue%= 59.5  lanes%= 99.5  hit%= 75.0  dram_lines=512
+rr  slots= 4  cycles= 43130  issued= 14912  issue%= 34.6  lanes%= 99.5  hit%= 75.0  dram_lines=512
+
+== triangle, 32x16 pixels: shape of each warp's footprint
+tile=8x1  cycles=  3152  issued=  2592  issue%= 82.2  lanes%= 90.3  hit%=  0.0  dram_lines=102
+tile=4x2  cycles=  3001  issued=  2512  issue%= 83.7  lanes%= 93.2  hit%= 34.6  dram_lines=138
+tile=1x8  cycles=  3448  issued=  2688  issue%= 78.0  lanes%= 87.1  hit%= 79.8  dram_lines=370
+  ................................
+  ...222..........................
+  ....223333444...................
+  ....223333444455556.............
+  .....233334444555666677778......
+  .....33334444555566667777888....
+  ......33344445555666677778......
+  ......333444455566667777........
+  .......344445555666677..........
+  .......3444455556666............
+  ........44445556666.............
+  ........444555566...............
+  .........445555.................
+  .........4455...................
+  ..........5.....................
+  ................................
+
+== roofline: flops per byte vs flops per cycle, 64 warps
+mads=  1  flops/byte= 0.50  flops/cycle= 4.22  ceiling= 8.00
+mads=  2  flops/byte= 1.00  flops/cycle= 7.12  ceiling=16.00
+mads=  4  flops/byte= 2.00  flops/cycle=10.10  ceiling=16.00
+mads=  8  flops/byte= 4.00  flops/cycle=12.47  ceiling=16.00
+mads= 16  flops/byte= 8.00  flops/cycle=14.02  ceiling=16.00
+mads= 32  flops/byte=16.00  flops/cycle=14.94  ceiling=16.00
+mads= 64  flops/byte=32.00  flops/cycle=15.45  ceiling=16.00

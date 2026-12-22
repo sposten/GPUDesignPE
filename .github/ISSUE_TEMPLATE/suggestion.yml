@@ -1,0 +1,14 @@
+name: Suggestion
+description: An idea to make the guide clearer, a missing topic, or a better example.
+labels: ["suggestion"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section (if any)
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your suggestion
+    validations:
+      required: true

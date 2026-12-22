@@ -1,0 +1,16 @@
+# Run from code/rtl:  uvx --from yowasp-yosys yowasp-yosys -q check.ys
+# 1. Prove three properties of the arbiter's combinational logic for EVERY
+#    ready pattern and EVERY one-hot value of `last`.
+read_verilog -sv lane_alu.sv
+read_verilog -sv -formal properties.sv
+prep -top arbiter_props -flatten
+async2sync
+chformal -lower
+sat -verify -prove-asserts -set-assumes -tempinduct -set-at 1 rst 1 -seq 1 -show ready,grant arbiter_props
+design -reset
+# 2. Synthesize the ALU to simple gates and count them.
+read_verilog -sv lane_alu.sv
+synth -top lane_alu -flatten
+abc -g simple
+opt_clean
+tee -o alu_gates.txt stat

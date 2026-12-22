@@ -1,0 +1,25 @@
+name: Fact check
+description: Something in the guide is wrong or out of date.
+labels: ["fact-check"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: Section number and title, e.g. "§12. <section title>".
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: What the guide says
+      description: Quote the sentence or paste the command.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What's correct, and your source
+      description: Link official docs, a spec or release notes if you can.
+    validations:
+      required: true

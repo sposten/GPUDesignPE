@@ -1,0 +1,17 @@
+name: Typo or broken example
+description: A typo, a broken link, or a command or code sample that doesn't work.
+labels: ["typo"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: For a broken example, include what you ran, what happened, and your OS / tool versions.
+    validations:
+      required: true
